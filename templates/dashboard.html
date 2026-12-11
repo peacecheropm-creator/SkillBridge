@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SkillBridge{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="dashboard-welcome">
+        <span class="tagline">YOUR LEARNING SPACE</span>
+
+        <h1>Welcome, {{ current_user.name }}!</h1>
+
+        <p>
+            Keep learning, practise your skills and showcase
+            what you can do.
+        </p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📚</div>
+            <h2>Learn</h2>
+            <p>
+                Explore learning resources and build
+                your knowledge.
+            </p>
+
+            <a href="{{ url_for('learn') }}">
+    Explore resources →
+</a>
+            
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">💡</div>
+            <h2>Practise</h2>
+            <p>
+                Work on practical projects and improve
+                your skills.
+            </p>
+            <a href="{{ url_for('home') }}#practise">
+                View projects →
+            </a>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">🚀</div>
+            <h2>Showcase</h2>
+            <p>
+                Build a portfolio and share the work
+                you are proud of.
+            </p>
+            <a href="{{ url_for('home') }}#showcase">
+                View portfolio →
+            </a>
+        </div>
+
+    </div>
+
+    <div class="dashboard-account">
+        <h2>Your Account</h2>
+        <p><strong>Name:</strong> {{ current_user.name }}</p>
+        <p><strong>Email:</strong> {{ current_user.email }}</p>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit" class="logout-btn">
+                Log Out
+            </button>
+        </form>
+    </div>
+
+</section>
+
+{% endblock %}

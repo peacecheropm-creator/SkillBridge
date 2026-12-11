@@ -1,0 +1,173 @@
+
+{% extends "base.html" %}
+
+{% block title %}Settings | SkillBridge{% endblock %}
+
+{% block content %}
+
+<section class="settings-page">
+
+    <div class="settings-hero">
+        <span class="settings-tag">ACCOUNT PREFERENCES</span>
+        <h1>Account Settings</h1>
+        <p>Manage your personal information and keep your account up to date.</p>
+    </div>
+
+    <div class="settings-layout">
+
+        <!-- PROFILE SETTINGS -->
+        <div class="settings-card">
+
+            <div class="settings-heading">
+                <span class="settings-icon">👤</span>
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Update your account details.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="settings-form">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="form_type" value="profile">
+
+                <label for="name">Full name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ current_user.name }}"
+                    required
+                >
+
+                <label for="email">Email address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ current_user.email }}"
+                    required
+                >
+
+                <button type="submit" class="settings-button">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- PASSWORD SETTINGS -->
+        <div class="settings-card">
+
+            <div class="settings-heading">
+                <span class="settings-icon">🔒</span>
+                <div>
+                    <h2>Change Password</h2>
+                    <p>Keep your account secure.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="settings-form">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="form_type" value="password">
+
+                <label for="current_password">Current password</label>
+                <input
+                    type="password"
+                    id="current_password"
+                    name="current_password"
+                    required
+                >
+
+                <label for="new_password">New password</label>
+                <input
+                    type="password"
+                    id="new_password"
+                    name="new_password"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirm_password">Confirm new password</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" class="settings-button">
+                    Update Password
+                </button>
+
+            </form>
+
+        </div>
+
+<div class="settings-card appearance-card">
+    <div class="settings-heading">
+        <span class="settings-icon">🎨</span>
+        <div>
+            <h2>Appearance</h2>
+            <p>Choose how SkillBridge looks on your device.</p>
+        </div>
+    </div>
+
+    <div class="theme-options">
+        <button type="button" class="theme-option" data-theme-choice="light">
+            <span>☀️</span>
+            <strong>Light Mode</strong>
+            <small>Bright and clean</small>
+        </button>
+
+        <button type="button" class="theme-option" data-theme-choice="dark">
+            <span>🌙</span>
+            <strong>Dark Mode</strong>
+            <small>Easy on the eyes</small>
+        </button>
+    </div>
+
+    <p class="theme-status" id="theme-status">
+        Choose your preferred appearance.
+    </p>
+</div>
+
+
+        <!-- ACCOUNT INFORMATION -->
+        <div class="settings-card account-information">
+
+            <div class="settings-heading">
+                <span class="settings-icon">✦</span>
+                <div>
+                    <h2>Account Information</h2>
+                    <p>Your SkillBridge account details.</p>
+                </div>
+            </div>
+
+            <div class="account-detail">
+                <span>Account name</span>
+                <strong>{{ current_user.name }}</strong>
+            </div>
+
+            <div class="account-detail">
+                <span>Email</span>
+                <strong>{{ current_user.email }}</strong>
+            </div>
+
+            <div class="account-detail">
+                <span>Account role</span>
+                <strong class="account-role">
+                    {{ current_user.role|capitalize }}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

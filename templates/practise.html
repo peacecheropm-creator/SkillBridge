@@ -1,0 +1,148 @@
+
+{% extends "base.html" %}
+
+{% block title %}Practise | SkillBridge{% endblock %}
+
+{% block content %}
+<section class="practice-page">
+
+    <!-- HERO SECTION -->
+    <div class="practice-hero">
+        <div class="practice-hero-content">
+            <span class="practice-tag">YOUR NEXT CHALLENGE</span>
+            <h1>Learn it. <span>Practise it.</span> Master it.</h1>
+            <p>
+                Turn your knowledge into real-world skills.
+                Choose a challenge, put your creativity to work
+                and build something you're proud of.
+            </p>
+            <a href="#challenges" class="practice-hero-btn">
+                Explore challenges →
+            </a>
+        </div>
+
+        <div class="practice-hero-art">
+            <div class="practice-art-circle">✦</div>
+            <div class="practice-art-card">
+                <span>✧</span>
+                <strong>CREATE.</strong>
+                <strong>LEARN.</strong>
+                <strong>GROW.</strong>
+                <small>Your journey starts here.</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS SECTION -->
+    <div class="practice-stats">
+        <div class="practice-stat">
+            <span class="stat-icon">✦</span>
+            <div>
+                <h3>{{ projects|length }}</h3>
+                <p>Available challenges</p>
+            </div>
+        </div>
+
+        <div class="practice-stat">
+            <span class="stat-icon">◎</span>
+            <div>
+                <h3>04</h3>
+                <p>Skill categories</p>
+            </div>
+        </div>
+
+        <div class="practice-stat">
+            <span class="stat-icon">↗</span>
+            <div>
+                <h3>01</h3>
+                <p>Step closer to your goals</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHALLENGES SECTION -->
+    <div class="practice-heading" id="challenges">
+        <div>
+            <span class="practice-tag">PUT YOUR SKILLS TO WORK</span>
+            <h2>Explore challenges<span>.</span></h2>
+            <p>Pick a project and see what you can create.</p>
+        </div>
+    </div>
+
+    {% if projects %}
+    <div class="practice-grid">
+
+        {% for project in projects %}
+        <article class="practice-card">
+
+            <div class="practice-card-top">
+              
+<span class="practice-card-icon">
+    {% if project.skill.name == "Web Development" %}
+        &lt;/&gt;
+    {% elif project.skill.name == "Graphic Design" %}
+        ✎
+    {% elif project.skill.name == "Digital Marketing" %}
+        ↗
+    {% elif project.skill.name == "Data Science & Analytics" %}
+        📊
+    {% else %}
+        ✦
+    {% endif %}
+</span>
+  
+
+                <span class="difficulty-badge
+                    {% if project.difficulty == 'Beginner' %}
+                        beginner
+                    {% elif project.difficulty == 'Intermediate' %}
+                        intermediate
+                    {% else %}
+                        advanced
+                    {% endif %}">
+                    {{ project.difficulty }}
+                </span>
+            </div>
+
+            <span class="practice-category">
+                {{ project.skill.name }}
+            </span>
+
+            <h3>{{ project.title }}</h3>
+
+            <p>{{ project.description }}</p>
+
+            <div class="practice-card-footer">
+                <span>YOUR NEXT STEP</span>
+                <a href="{{ url_for('showcase') }}">
+                    Create & showcase →
+                </a>
+            </div>
+
+        </article>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="practice-empty">
+        <span>✧</span>
+        <h3>Something exciting is coming.</h3>
+        <p>New practice challenges will appear here soon.</p>
+    </div>
+    {% endif %}
+
+    <!-- BOTTOM BANNER -->
+    <div class="practice-bottom-banner">
+        <div>
+            <span>EVERY GREAT CREATOR STARTS SOMEWHERE</span>
+            <h2>Don't just learn skills. Put them into action.</h2>
+        </div>
+        <div class="banner-star">✦</div>
+    </div>
+
+</section>
+{% endblock %}
+
+
+    

@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}Learn | SkillBridge{% endblock %}
+
+{% block content %}
+
+<section class="learn-section">
+
+    <div class="learn-heading">
+        <span class="tagline">GROW YOUR KNOWLEDGE</span>
+
+        <h1>Explore and Learn</h1>
+
+        <p>
+            Discover skills, explore learning resources
+            and take the next step in your learning journey.
+        </p>
+    </div>
+
+    <div class="skills-container">
+
+        {% if skills %}
+
+            {% for skill in skills %}
+
+                <div class="skill-card">
+
+                    <h2>{{ skill.name }}</h2>
+
+                    <p>{{ skill.description }}</p>
+
+                    <span class="skill-category">
+                        {{ skill.category }}
+                    </span>
+
+                    <div class="resource-list">
+
+                        <h3>Learning Resources</h3>
+
+                        {% if skill.resources %}
+
+                            {% for resource in skill.resources %}
+
+                                <div class="resource-item">
+                                    <h4>{{ resource.title }}</h4>
+
+                                    <p>{{ resource.description }}</p>
+
+                                    {% if resource.url %}
+                                        <a href="{{ resource.url }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            Start Learning →
+                                        </a>
+                                    {% endif %}
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p>No resources added yet.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <h2>Learning resources are coming soon!</h2>
+
+                <p>
+                    We're preparing skills and resources
+                    to help you get started.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

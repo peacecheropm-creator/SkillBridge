@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Showcase | SkillBridge{% endblock %}
+
+{% block content %}
+
+<section class="showcase-page">
+
+    <!-- Showcase introduction -->
+    <div class="showcase-hero">
+        <div>
+            <span class="showcase-tag">MY CREATIVE SPACE</span>
+            <h1>Showcase Your <span>Creativity.</span></h1>
+            <p>
+                Every project tells a story. Share what you've learned,
+                display your work and celebrate your progress.
+            </p>
+        </div>
+
+        <div class="showcase-hero-icon">✦</div>
+    </div>
+
+    <!-- Add project section -->
+    <div class="showcase-layout">
+
+        <div class="showcase-form-card">
+
+            <div class="showcase-section-heading">
+                <span class="showcase-number">01</span>
+                <div>
+                    <h2>Add a project</h2>
+                    <p>Tell the community what you've been working on.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="showcase-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <label for="title">Project title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. My Personal Website"
+                    required
+                >
+
+                <label for="description">Project description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="What did you create? What skills did you use?"
+                    required
+                ></textarea>
+
+                <label for="project_url">Project link <span>(Optional)</span></label>
+                <input
+                    type="url"
+                    id="project_url"
+                    name="project_url"
+                    placeholder="https://yourproject.com"
+                >
+
+                <button type="submit" class="showcase-submit">
+                    + Add to my portfolio
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Portfolio display -->
+        <div class="showcase-projects">
+
+            <div class="showcase-section-heading">
+                <span class="showcase-number">02</span>
+                <div>
+                    <h2>My projects</h2>
+                    <p>Your learning journey, all in one place.</p>
+                </div>
+            </div>
+
+            {% if items %}
+
+                <div class="showcase-grid">
+
+                    {% for item in items %}
+
+                        <article class="showcase-project-card">
+
+                            <div class="project-card-top">
+                                <span class="project-icon">✧</span>
+                                <span class="project-label">MY WORK</span>
+                            </div>
+
+                            <h3>{{ item.title }}</h3>
+
+                            <p>{{ item.description }}</p>
+
+                            {% if item.project_url %}
+                                <a href="{{ item.project_url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="project-link">
+                                    View project ↗
+                                </a>
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="showcase-empty">
+                    <div class="empty-icon">✧</div>
+                    <h3>Your portfolio starts here.</h3>
+                    <p>
+                        You haven't added any projects yet.
+                        Create your first project using the form.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

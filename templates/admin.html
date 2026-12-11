@@ -1,0 +1,122 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | SkillBridge{% endblock %}
+
+{% block content %}
+
+<section class="admin-page">
+
+    <div class="admin-hero">
+        <div>
+            <span class="admin-tag">SKILLBRIDGE MANAGEMENT</span>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome, {{ current_user.name }}. Here's an overview of your learning community.</p>
+        </div>
+        <div class="admin-hero-icon">✦</div>
+    </div>
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <span>👥</span>
+            <h2>{{ total_users }}</h2>
+            <p>Registered Learners</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>📚</span>
+            <h2>{{ total_skills }}</h2>
+            <p>Learning Categories</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>🔗</span>
+            <h2>{{ total_resources }}</h2>
+            <p>Learning Resources</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>✦</span>
+            <h2>{{ total_projects }}</h2>
+            <p>Practice Challenges</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>🎨</span>
+            <h2>{{ total_portfolio_items }}</h2>
+            <p>Showcase Projects</p>
+        </div>
+
+    </div>
+
+    <div class="admin-content-grid">
+
+        <div class="admin-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2>Recent Learners</h2>
+                    <p>Recently registered accounts</p>
+                </div>
+            </div>
+
+            {% if users %}
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for user in users %}
+                                <tr>
+                                    <td>{{ user.name }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>
+                                        <span class="admin-role {{ user.role }}">
+                                            {{ user.role|capitalize }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No learners registered yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="admin-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2>Recent Showcase Projects</h2>
+                    <p>Latest work shared by learners</p>
+                </div>
+            </div>
+
+            {% if latest_items %}
+                {% for item in latest_items %}
+                    <div class="admin-project">
+                        <div class="admin-project-icon">✧</div>
+                        <div>
+                            <h3>{{ item.title }}</h3>
+                            <p>By {{ item.user.name }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No showcase projects submitted yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
